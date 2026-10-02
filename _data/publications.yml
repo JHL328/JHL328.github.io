@@ -1,0 +1,200 @@
+# Author order follows the linked arXiv manuscripts. The PR² workshop manuscript
+# has a different author list; do not merge its authors into this record.
+- id: pr2
+  title: "PR²: Predictive Routing Replay for MoE-Based LLM Reinforcement Learning"
+  year: 2026
+  first_submitted: "2026-05-29"
+  revised: "2026-06-02"
+  venue: "SCALE Workshop at ICML 2026 · Poster"
+  author_list_label: "arXiv author list"
+  authors:
+    - Daize Dong
+    - Junlin Chen
+    - Haolong Jia
+    - Jiang Liu
+    - Jiawei Wu
+    - Huanwei Di
+    - Jialian Wu
+    - Zhengzhong Liu
+    - Zicheng Liu
+    - Emad Barsoum
+    - Dimitris N. Metaxas
+    - Hongyi Wang
+  author_preview:
+    - Daize Dong
+    - Junlin Chen
+    - Haolong Jia
+  summary: "Predictive routing replay reduces rollout–training mismatch and improves reinforcement-learning stability for mixture-of-experts language models."
+  url: "https://arxiv.org/abs/2606.00395"
+  image: "/images/publications/pr2-figure1.png"
+  image_alt: "Figure 1 from PR²: routing replay compared with predictive routing replay using an evolution predictor to reduce expert-selection mismatch."
+  image_width: 2010
+  image_height: 1005
+  figure_source: "https://arxiv.org/pdf/2606.00395v2#page=2"
+  resources:
+    - label: arXiv
+      url: "https://arxiv.org/abs/2606.00395"
+    - label: Paper
+      type: PDF
+      url: "https://arxiv.org/pdf/2606.00395"
+    - label: OpenReview
+      url: "https://openreview.net/forum?id=rjFgFkkc3k"
+    - label: Workshop listing
+      url: "https://scale-icml-2026.github.io/accepted_papers.html"
+
+- id: k2
+  title: "K2-V2: A 360-Open, Reasoning-Enhanced LLM"
+  year: 2025
+  first_submitted: "2025-12-05"
+  revised: "2026-09-17"
+  revision_label: "Revised 2026"
+  venue: "Technical report"
+  author_group: "K2 Team"
+  author_list_label: "Full author list"
+  authors:
+    - Zhengzhong Liu
+    - Liping Tang
+    - Linghao Jin
+    - Haonan Li
+    - Nikhil Ranjan
+    - Desai Fan
+    - Shaurya Rohatgi
+    - Richard Fan
+    - Omkar Pangarkar
+    - Huijuan Wang
+    - Zhoujun Cheng
+    - Suqi Sun
+    - Seungwook Han
+    - Bowen Tan
+    - Gurpreet Gosal
+    - Xudong Han
+    - Varad Pimpalkhute
+    - Shibo Hao
+    - Ming Shan Hee
+    - Joel Hestness
+    - Haolong Jia
+    - Liqun Ma
+    - Aaryamonvikram Singh
+    - Daria Soboleva
+    - Natalia Vassilieva
+    - Renxi Wang
+    - Yingquan Wu
+    - Yuekai Sun
+    - Taylor Killian
+    - Alexander Moreno
+    - John Maggs
+    - Hector Ren
+    - Guowei He
+    - Hongyi Wang
+    - Xuezhe Ma
+    - Yuqi Wang
+    - Mikhail Yurochkin
+    - Eric P. Xing
+  summary: "A fully open 70B language model built from scratch, with transparency across data, pre-training, annealing, and SFT. Strong capabilities in math reasoning, long-context understanding, and tool use."
+  url: "https://arxiv.org/abs/2512.06201"
+  image: "/images/publications/k2v2-figure1.png"
+  image_alt: "Figure 1 from K2-V2: six benchmark comparisons for K2 Instruct and K2 Base against other language models."
+  image_width: 2130
+  image_height: 1245
+  figure_source: "https://arxiv.org/pdf/2512.06201v3#page=1"
+  resources:
+    - label: arXiv
+      url: "https://arxiv.org/abs/2512.06201"
+    - label: Paper
+      type: PDF
+      url: "https://arxiv.org/pdf/2512.06201"
+    - label: Model
+      url: "https://huggingface.co/IFM/K2-V2"
+    - label: Code
+      url: "https://github.com/LLM360/k2v2_train"
+
+- id: efficientllm
+  title: "EfficientLLM: Efficiency in Large Language Models"
+  year: 2025
+  first_submitted: "2025-05-20"
+  venue: "arXiv preprint"
+  author_list_label: "Full author list"
+  authors:
+    - Zhengqing Yuan
+    - Weixiang Sun
+    - Yixin Liu
+    - Huichi Zhou
+    - Rong Zhou
+    - Yiyang Li
+    - Zheyuan Zhang
+    - Wei Song
+    - Yue Huang
+    - Haolong Jia
+    - Keerthiram Murugesan
+    - Yu Wang
+    - Lifang He
+    - Jianfeng Gao
+    - Lichao Sun
+    - Yanfang Ye
+  author_preview:
+    - Zhengqing Yuan
+    - Weixiang Sun
+    - "…"
+    - Haolong Jia
+  summary: "A benchmark of efficiency–performance trade-offs across LLM pretraining, fine-tuning, and inference, using six complementary efficiency metrics."
+  url: "https://arxiv.org/abs/2505.13840"
+  image: "/images/publications/efficientllm-figure1.png"
+  image_alt: "Figure 1 from EfficientLLM: an overview of efficiency techniques, datasets, model families, and six efficiency assessment metrics."
+  image_width: 1896
+  image_height: 1136
+  figure_source: "https://arxiv.org/pdf/2505.13840v1#page=6"
+  resources:
+    - label: arXiv
+      url: "https://arxiv.org/abs/2505.13840"
+    - label: Paper
+      type: PDF
+      url: "https://arxiv.org/pdf/2505.13840"
+    - label: Project
+      url: "https://dlyuangod.github.io/EfficientLLM/"
+    # The repository README still lists release work as TODO; do not label Code.
+    - label: Repository
+      url: "https://github.com/DLYuanGod/EfficientLLM/tree/main"
+
+- id: mora
+  title: "Mora: Enabling Generalist Video Generation via A Multi-Agent Framework"
+  year: 2024
+  first_submitted: "2024-03-20"
+  revised: "2024-10-03"
+  venue: "arXiv preprint"
+  author_list_label: "Full author list"
+  authors:
+    - Zhengqing Yuan
+    - Yixin Liu
+    - Yihan Cao
+    - Weixiang Sun
+    - Haolong Jia
+    - Ruoxi Chen
+    - Zhaoxu Li
+    - Bin Lin
+    - Li Yuan
+    - Lifang He
+    - Chi Wang
+    - Yanfang Ye
+    - Lichao Sun
+  author_preview:
+    - Zhengqing Yuan
+    - Yixin Liu
+    - "…"
+    - Haolong Jia
+  summary: "A collaborative multi-agent framework for generalist video generation, with coordinated fine-tuning, synthetic training data, and human-in-the-loop data filtering."
+  url: "https://arxiv.org/abs/2403.13248"
+  image: "/images/publications/mora-figure1.png"
+  image_alt: "Figure 1 from Mora: a six-step multi-agent workflow for prompt enhancement, image generation and editing, video generation, extraction, and connection."
+  image_width: 1604
+  image_height: 736
+  figure_source: "https://arxiv.org/pdf/2403.13248v3#page=3"
+  resources:
+    - label: arXiv
+      url: "https://arxiv.org/abs/2403.13248"
+    - label: Paper
+      type: PDF
+      url: "https://arxiv.org/pdf/2403.13248"
+    - label: Project
+      url: "https://llizhaoxu.github.io/moraframework/"
+    - label: Code
+      url: "https://github.com/lichao-sun/Mora"

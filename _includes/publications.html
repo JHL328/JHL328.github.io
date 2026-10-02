@@ -1,0 +1,29 @@
+<section id="publications" class="research-section" aria-labelledby="research-title">
+  <span id="-publications" class="legacy-anchor" aria-hidden="true"></span>
+  <div class="section-heading">
+    <h2 id="research-title">Selected publications</h2>
+    <a class="quiet-link" href="{{ site.author.googlescholar | escape }}" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>
+  </div>
+  {% for paper in site.data.publications %}
+  <article class="publication{% unless paper.image %} publication-text-only{% endunless %}" aria-labelledby="{{ paper.id }}-title">
+    {% if paper.image %}
+    <a class="publication-visual" href="{{ paper.figure_source | escape }}" target="_blank" rel="noopener noreferrer" data-figure-title="{{ paper.title | escape }}" aria-label="Enlarge Figure 1 from {{ paper.title | escape }}"><img src="{{ paper.image | relative_url }}" alt="{{ paper.image_alt | escape }}" width="{{ paper.image_width }}" height="{{ paper.image_height }}" loading="lazy" decoding="async"><span class="figure-label"><span>Figure 1</span><span>Enlarge <span aria-hidden="true">↗</span></span></span></a>
+    {% endif %}
+    <div class="publication-copy">
+      <p class="publication-meta"><span class="publication-year">{{ paper.year }}</span><span class="publication-venue">{{ paper.venue | escape }}</span>{% if paper.revision_label %} <span class="revision">· {{ paper.revision_label | escape }}</span>{% endif %}</p>
+      <h3 id="{{ paper.id }}-title"><a href="{{ paper.url | escape }}" target="_blank" rel="noopener noreferrer">{{ paper.title | escape }}</a></h3>
+      <p class="authors">{% if paper.author_group %}{{ paper.author_group | escape }} (including <strong>Haolong Jia</strong>){% else %}{% for author in paper.author_preview %}{% if author == 'Haolong Jia' %}<strong>{{ author }}</strong>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}, et al.{% endif %}</p>
+      <details class="author-details">
+        <summary>{{ paper.author_list_label | escape }}</summary>
+        <p class="authors full-authors">{% if paper.author_group %}{{ paper.author_group | escape }}: {% endif %}{% for author in paper.authors %}{% if author == 'Haolong Jia' %}<strong>{{ author }}</strong>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}.</p>
+      </details>
+      <p class="publication-abstract">{{ paper.summary | escape }}</p>
+      <div class="resource-links" aria-label="{{ paper.title | escape }} resources">
+        {% for resource in paper.resources %}
+        <a href="{{ resource.url | escape }}" target="_blank" rel="noopener noreferrer">{{ resource.label | escape }}{% if resource.type %} <span class="resource-type">{{ resource.type | escape }}</span>{% endif %} <span aria-hidden="true">↗</span></a>
+        {% endfor %}
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</section>

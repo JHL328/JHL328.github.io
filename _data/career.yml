@@ -1,0 +1,73 @@
+# Education uses the owner's corrected degree facts. Research experience
+# retains the institution, role, and dates from the owner's LinkedIn profile.
+sources:
+  - "https://www.linkedin.com/in/haolong-jia-274a3823a/"
+  - "https://nlp.ucsc.edu/people/"
+
+education:
+  - institution: "Rutgers University–New Brunswick"
+    logo: "/images/institutions/rutgers.png"
+    logo_width: 256
+    logo_height: 256
+    role: "PhD student, Computer Science"
+    dates: "2025–Present"
+    start: "2025"
+    # The start month conflicts with the original site's January 2025 news.
+    # Omit the month pending owner confirmation and do not show a future degree.
+  - institution: "University of California, Santa Cruz"
+    logo: "/images/institutions/ucsc.svg"
+    logo_width: 512
+    logo_height: 512
+    role: "M.S. in Natural Language Processing"
+    dates: "2022–2024"
+    start: "2022"
+    end: "2024"
+  - institution: "Fudan University"
+    logo: "/images/institutions/fudan.png"
+    logo_width: 224
+    logo_height: 224
+    role: "B.S. in Information Security"
+    dates: "2018–2022"
+    start: "2018-09"
+    end: "2022-07"
+
+experience:
+  - institution: "IFM MBZUAI Silicon Valley Lab"
+    # MBZUAI's original compact mark is served by the IFM official website.
+    logo: "/images/institutions/mbzuai.svg"
+    logo_width: 153
+    logo_height: 153
+    role: "Machine Learning Researcher"
+    type: "Internship"
+    dates: "Sep 2024–Sep 2025"
+    start: "2024-09"
+    end: "2025-09"
+    location: "California"
+  - institution: "UCSC Silicon Valley Extension"
+    visible: false
+    role: "NLP Research Assistant"
+    type: "Full-time"
+    dates: "Jun 2022–Mar 2024"
+    start: "2022-06"
+    end: "2024-03"
+    location: "Santa Clara County, California"
+  - institution: "University of California, Los Angeles"
+    visible: false
+    role: "Research Assistant"
+    dates: "Jun 2021–Dec 2021"
+    start: "2021-06"
+    end: "2021-12"
+  - institution: "Institute of Computing Technology, Chinese Academy of Sciences"
+    visible: false
+    role: "Visiting Student"
+    dates: "May 2021–Sep 2021"
+    start: "2021-05"
+    end: "2021-09"
+    location: "Beijing"
+  - institution: "Fudan University"
+    role: "Research Assistant"
+    visible: false
+    dates: "Oct 2020–Apr 2021"
+    start: "2020-10"
+    end: "2021-04"
+    location: "Shanghai"

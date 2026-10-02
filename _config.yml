@@ -9,6 +9,14 @@
 title                    : "Haolong Jia"
 description              : "PhD Student at Rutgers University, researching machine learning and reinforcement learning."
 repository               : "JHL328/JHL328.github.io"
+url                      : "https://jhl328.github.io"
+baseurl                  : ""
+# Production palette: tidal = Ocean (selected by the owner).
+# Other preserved palettes: coastal = Summer, forest = Meadow, earth = Earth.
+# Change only homepage_theme to switch later; see docs/palettes.md.
+homepage_theme           : "tidal"
+# Keep false for GitHub Pages. True is only for a local comparison preview.
+preview_theme_selector   : false
 google_scholar_stats_use_cdn : true
 
 # google analytics
@@ -28,6 +36,7 @@ author:
   employer         :
   pubmed           :
   googlescholar    : "https://scholar.google.com/citations?user=-S8DjWYAAAAJ&hl=en"
+  openreview       : "https://openreview.net/profile?id=~Haolong_Jia1"
   email            : "Haolong.Jia@rutgers.edu"
   researchgate     :
   uri              :

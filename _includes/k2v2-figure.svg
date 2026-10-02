@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" viewBox="0 0 560 420" role="img" aria-labelledby="title desc">
+  <title id="title">K2-V2 — A 360-open language model</title>
+  <desc id="desc">70 billion parameters with an open training pipeline: data, pre-training, annealing, and supervised fine-tuning. Capabilities include math reasoning, long-context understanding, and tool use.</desc>
+  <rect width="560" height="420" fill="var(--figure-paper, #edf4f8)"/>
+  <path d="M0 0H560V102H0Z" fill="var(--navy, #142e4c)"/>
+  <path d="M0 102H560" stroke="var(--accent, #008b8b)" stroke-width="6"/>
+  <text x="31" y="64" fill="#fff" font-family="Arial, sans-serif" font-size="45" font-weight="700" letter-spacing="-1.5">K2-V2</text>
+  <text x="363" y="45" fill="#ffffff" font-family="Arial, sans-serif" font-size="13" letter-spacing="1.3">LLM360</text>
+  <text x="363" y="68" fill="#ffffff" font-family="Arial, sans-serif" font-size="12">Open research</text>
+  <text x="31" y="173" fill="var(--teal, #007f83)" font-family="Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="-1">70B</text>
+  <text x="153" y="150" fill="var(--blue, #204d79)" font-family="Arial, sans-serif" font-size="17" font-weight="600">A 360-open language model</text>
+  <text x="153" y="175" fill="var(--muted, #576b7a)" font-family="Arial, sans-serif" font-size="13">Transparency across the training pipeline</text>
+  <g font-family="Arial, sans-serif">
+    <rect x="30" y="218" width="106" height="81" rx="4" fill="var(--navy, #142e4c)"/>
+    <text x="45" y="243" fill="#ffffff" font-size="12">01</text><text x="45" y="273" fill="#fff" font-size="17" font-weight="600">Data</text>
+    <rect x="161" y="218" width="106" height="81" rx="4" fill="var(--blue, #204d79)"/>
+    <text x="176" y="243" fill="#ffffff" font-size="12">02</text><text x="176" y="273" fill="#fff" font-size="16" font-weight="600">Pre-train</text>
+    <rect x="292" y="218" width="106" height="81" rx="4" fill="var(--teal, #087f87)"/>
+    <text x="307" y="243" fill="#ffffff" font-size="12">03</text><text x="307" y="273" fill="#fff" font-size="16" font-weight="600">Anneal</text>
+    <rect x="423" y="218" width="106" height="81" rx="4" fill="var(--teal, #087f87)"/>
+    <text x="438" y="243" fill="#ffffff" font-size="12">04</text><text x="438" y="273" fill="#fff" font-size="17" font-weight="600">SFT</text>
+  </g>
+  <g fill="none" stroke="var(--teal, #62899f)" stroke-width="2"><path d="M141 259H155m-5-5 5 5-5 5M272 259H286m-5-5 5 5-5 5M403 259H417m-5-5 5 5-5 5"/></g>
+  <path d="M30 333H529" stroke="var(--line, #cbdce5)"/>
+  <text x="30" y="364" fill="var(--blue, #204d79)" font-family="Arial, sans-serif" font-size="15" font-weight="600">Math reasoning</text>
+  <text x="224" y="364" fill="var(--blue, #204d79)" font-family="Arial, sans-serif" font-size="15" font-weight="600">Long context</text>
+  <text x="410" y="364" fill="var(--blue, #204d79)" font-family="Arial, sans-serif" font-size="15" font-weight="600">Tool use</text>
+</svg>

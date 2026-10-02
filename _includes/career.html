@@ -1,0 +1,42 @@
+<section id="education" class="career-section education-section" aria-labelledby="education-title">
+  <span id="-educations" class="legacy-anchor" aria-hidden="true"></span>
+  <h2 id="education-title">Education</h2>
+  <div class="career-list">
+    {% for entry in site.data.career.education %}
+    <article class="career-item">
+      <p class="career-dates">{{ entry.dates | escape }}</p>
+      <div class="career-copy{% if entry.logo %} has-logo{% endif %}">
+        {% if entry.logo %}<span class="institution-logo" aria-hidden="true"><img src="{{ entry.logo | relative_url }}" alt="" width="{{ entry.logo_width }}" height="{{ entry.logo_height }}" loading="lazy" decoding="async"></span>{% endif %}
+        <div class="career-details">
+          <h3>{{ entry.institution | escape }}</h3>
+          <p class="career-role">{{ entry.role | escape }}</p>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="internship" class="career-section experience-section" aria-labelledby="internship-title">
+  <span id="experience" class="legacy-anchor" aria-hidden="true"></span>
+  <span id="internships" class="legacy-anchor" aria-hidden="true"></span>
+  <span id="-internships" class="legacy-anchor" aria-hidden="true"></span>
+  <h2 id="internship-title">Internship</h2>
+  <div class="career-list">
+    {% for entry in site.data.career.experience %}
+    {% unless entry.visible == false %}
+    <article class="career-item">
+      <p class="career-dates">{{ entry.dates | escape }}</p>
+      <div class="career-copy{% if entry.logo %} has-logo{% endif %}">
+        {% if entry.logo %}<span class="institution-logo" aria-hidden="true"><img src="{{ entry.logo | relative_url }}" alt="" width="{{ entry.logo_width }}" height="{{ entry.logo_height }}" loading="lazy" decoding="async"></span>{% endif %}
+        <div class="career-details">
+          <h3>{{ entry.institution | escape }}</h3>
+          <p class="career-role">{{ entry.role | escape }}{% if entry.type %} <span class="career-type">· {{ entry.type | escape }}</span>{% endif %}</p>
+          {% if entry.location %}<p class="career-meta">{{ entry.location | escape }}</p>{% endif %}
+        </div>
+      </div>
+    </article>
+    {% endunless %}
+    {% endfor %}
+  </div>
+</section>

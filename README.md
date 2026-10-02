@@ -1,3 +1,8 @@
+# Haolong Jia's academic homepage
+
+The current site is published from `main` by the existing GitHub Pages workflow.
+Ocean is the production palette; all four approved palettes are retained in
+source. See [palette configuration and local comparison](docs/palettes.md).
 
 <h1 align="center">
 AcadHomepage
