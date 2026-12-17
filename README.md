@@ -1,8 +1,11 @@
 # Haolong Jia's academic homepage
 
-The current site is published from `main` by the existing GitHub Pages workflow.
-Ocean is the production palette; all four approved palettes are retained in
-source. See [palette configuration and local comparison](docs/palettes.md).
+The Jekyll homepage uses the [Ink palette](docs/palettes.md) and supports a dark mode. The existing GitHub Pages workflow deploys updates from `main`.
+
+- Edit the introduction in `_pages/about.md` and the timeline in `_includes/news.html`.
+- Maintain publications and affiliations in `_data/publications.yml` and `_data/career.yml`.
+- Keep paper figures in `images/publications/` and record their sources in [paper figures](docs/paper-figures.md).
+- Local fonts are DM Sans and Newsreader. The OFL licenses are in `assets/fonts/`.
 
 <h1 align="center">
 AcadHomepage

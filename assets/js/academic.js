@@ -1,29 +1,90 @@
 (() => {
   'use strict';
 
-  // Anchor links work without JavaScript; this only adds location feedback.
-  const links = [...document.querySelectorAll('nav a[href^="#"]')];
-  const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+  // All the text and links are available even when scripts are disabled.
+  const news = document.querySelector('#past-news');
+  const more = document.querySelector('.more');
+  news.hidden = true;
+  more.hidden = false;
+  more.addEventListener('click', () => {
+    news.hidden = !news.hidden;
+    more.setAttribute('aria-expanded', String(!news.hidden));
+    more.querySelector('span').textContent = news.hidden ? 'All news' : 'Show less';
+  });
+
+  const filters = document.querySelector('.filters');
+  const papers = [...document.querySelectorAll('.publication')];
+  function filter(category) {
+    for (const button of filters.children) {
+      button.setAttribute('aria-pressed', String(button.dataset.category === category));
+    }
+    for (const paper of papers) {
+      paper.hidden = category !== 'All' && paper.dataset.kind !== category;
+    }
+  }
+  filters.hidden = false;
+  filters.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (button) filter(button.dataset.category);
+  });
+  // News links should reach their paper even when the current filter hides it.
+  function revealPaper(hash) {
+    const paper = document.getElementById(hash.slice(1));
+    if (!papers.includes(paper) || !paper.hidden) return false;
+    filter('All');
+    return true;
+  }
+  document.querySelector('.news').addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link) revealPaper(link.hash);
+  });
+  window.addEventListener('hashchange', () => {
+    if (revealPaper(location.hash)) document.getElementById(location.hash.slice(1)).scrollIntoView();
+  });
+
+  const copy = document.querySelector('.copy');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    copy.hidden = false;
+    const status = document.querySelector('#copy-status');
+    let timer;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(copy.dataset.copy);
+        status.textContent = 'Email copied';
+      } catch {
+        status.textContent = 'Select the address to copy';
+      }
+      copy.dataset.label = status.textContent;
+      copy.classList.add('feedback');
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        copy.classList.remove('feedback');
+        copy.dataset.label = 'Copy email';
+        status.textContent = '';
+      }, 1900);
+    });
+  }
+
+  const links = [...document.querySelectorAll('nav a')];
+  const sections = links.map(link => document.querySelector(link.hash));
   let scheduled = false;
-  const updateLocation = () => {
+  function updateLocation() {
     scheduled = false;
-    let active = sections[0];
-    for (const section of sections) {
-      if (section.getBoundingClientRect().top <= 130) active = section;
+    let active = 0;
+    sections.forEach((section, index) => {
+      if (section.getBoundingClientRect().top <= 120) active = index;
+    });
+    if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 3) {
+      active = sections.length - 1;
     }
-    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3) {
-      active = sections[sections.length - 1];
-    }
-    for (const link of links) {
-      if (active && link.getAttribute('href') === '#' + active.id) link.setAttribute('aria-current', 'location');
+    links.forEach((link, index) => {
+      if (index === active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
-    }
-  };
+    });
+  }
   window.addEventListener('scroll', () => {
-    if (!scheduled) {
-      scheduled = true;
-      window.requestAnimationFrame(updateLocation);
-    }
+    if (!scheduled) requestAnimationFrame(updateLocation);
+    scheduled = true;
   }, { passive: true });
   window.addEventListener('resize', updateLocation);
   updateLocation();

@@ -1,9 +1,9 @@
 (() => {
   'use strict';
-  const choices = ['tidal', 'coastal', 'forest', 'earth'];
+  const choices = ['ink', 'tidal', 'coastal', 'forest', 'earth'];
   const root = document.documentElement;
   const storageKey = 'haolong-homepage-theme-v3';
-  const defaultTheme = choices.includes(root.dataset.defaultTheme) ? root.dataset.defaultTheme : 'tidal';
+  const defaultTheme = choices.includes(root.dataset.defaultTheme) ? root.dataset.defaultTheme : 'ink';
   // Public pages use only the compiled config palette. URL/storage comparison
   // is available in local previews and standalone comparison files.
   const previewEnabled = root.dataset.themePreview === 'true' || choices.includes(root.dataset.standaloneTheme);
@@ -23,8 +23,6 @@
       url.searchParams.set('preview', 'off');
       cleanLink.href = url.href;
     }
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = '#ffffff';
   };
   const applyLocation = () => {
     if (!previewEnabled) {
@@ -40,10 +38,29 @@
     root.dataset.preview = params.get('preview') === 'off' ? 'off' : 'on';
     applyTheme(theme);
   };
+  function applyMode(dark) {
+    root.dataset.mode = dark ? 'dark' : 'light';
+    const mode = document.querySelector('.mode');
+    if (mode) {
+      mode.hidden = false;
+      mode.setAttribute('aria-pressed', String(dark));
+      mode.title = dark ? 'Use light mode' : 'Use dark mode';
+    }
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#121821' : '#ffffff';
+  }
+  let dark = false;
+  try { dark = localStorage.getItem('hj-mode') === 'dark'; } catch (_) {}
+  applyMode(dark);
   // Apply before the first paint; explicit URLs always take precedence.
   applyLocation();
   document.addEventListener('DOMContentLoaded', () => {
     applyLocation();
+    applyMode(dark);
+    document.querySelector('.mode').addEventListener('click', () => {
+      dark = !dark;
+      applyMode(dark);
+      try { localStorage.setItem('hj-mode', root.dataset.mode); } catch (_) {}
+    });
     document.querySelectorAll('[data-theme-choice]').forEach(button => {
       button.addEventListener('click', () => {
         const theme = button.dataset.themeChoice;

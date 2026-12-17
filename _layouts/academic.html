@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="{{ site.homepage_theme | default: 'tidal' }}" data-default-theme="{{ site.homepage_theme | default: 'tidal' }}" data-theme-preview="{% if site.preview_theme_selector %}true{% else %}false{% endif %}">
+<html lang="en" data-theme="{{ site.homepage_theme | default: 'ink' }}" data-default-theme="{{ site.homepage_theme | default: 'ink' }}" data-theme-preview="{% if site.preview_theme_selector %}true{% else %}false{% endif %}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,18 +14,22 @@
     <link rel="stylesheet" href="{{ '/assets/css/refinements.css' | relative_url }}">
     <script src="{{ '/assets/js/themes.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/academic.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/ocean.js' | relative_url }}" defer></script>
     <script src="{{ '/assets/js/figures.js' | relative_url }}" defer></script>
   </head>
   <body data-scholar-source="{% if site.google_scholar_stats_use_cdn %}https://cdn.jsdelivr.net/gh/{{ site.repository }}@google-scholar-stats/gs_data.json{% else %}https://raw.githubusercontent.com/{{ site.repository }}/google-scholar-stats/gs_data.json{% endif %}">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="header-inner">
-        <a class="site-name" href="#about-me">Haolong Jia<span>Academic homepage</span></a>
+        <a class="monogram" href="#about-me" aria-label="Haolong Jia, back to top">HJ<span>.</span></a>
         <nav aria-label="Main navigation">
           {% for link in site.data.navigation.main %}
           <a href="{{ link.url }}">{{ link.title }}</a>
           {% endfor %}
         </nav>
+        <button type="button" class="mode" aria-label="Dark mode" aria-pressed="false" hidden>
+          {% include icon.svg name="moon" %}{% include icon.svg name="sun" %}
+        </button>
       </div>
     </header>
     {% if site.preview_theme_selector %}
@@ -36,8 +40,9 @@
     </main>
     {% include figure-viewer.html %}
     <footer class="site-footer">
-      <span>© {{ site.time | date: '%Y' }} {{ site.author.name }}</span>
-      <a href="#about-me">Back to top <span aria-hidden="true">↑</span></a>
+      <span>© {{ site.time | date: '%Y' }} {{ site.author.name }} <span class="location">· {{ site.author.location }}</span></span>
+      <button type="button" class="motion-toggle" hidden>Pause motion</button>
+      <a href="#about-me">Back to top {% include icon.svg name="up" %}</a>
     </footer>
     {% if site.google_analytics_id and site.google_analytics_id != '' %}
       {% include analytics.html %}

@@ -7,14 +7,14 @@
 
 # Site Settings
 title                    : "Haolong Jia"
-description              : "PhD Student at Rutgers University, researching machine learning and reinforcement learning."
+description              : "Haolong Jia is a PhD student at Rutgers University studying reinforcement learning and efficient, reliable training of language models."
 repository               : "JHL328/JHL328.github.io"
 url                      : "https://jhl328.github.io"
 baseurl                  : ""
-# Production palette: tidal = Ocean (selected by the owner).
+# Default palette: ink. The previous Ocean palette is available as tidal.
 # Other preserved palettes: coastal = Summer, forest = Meadow, earth = Earth.
 # Change only homepage_theme to switch later; see docs/palettes.md.
-homepage_theme           : "tidal"
+homepage_theme           : "ink"
 # Keep false for GitHub Pages. True is only for a local comparison preview.
 preview_theme_selector   : false
 google_scholar_stats_use_cdn : true

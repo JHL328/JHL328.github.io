@@ -1,6 +1,8 @@
 # Profile link icons
 
-These local inline SVGs accompany the existing visible profile-link labels. They inherit `currentColor`, default to 20 × 20 CSS pixels (and may be sized to 16 × 16), and use `aria-hidden="true"` and `focusable="false"` so the link label supplies its accessible name. There are no scripts, external SVG references, fonts, or runtime asset requests.
+The portrait toolbar uses the local GitHub, X and LinkedIn marks. Google Scholar and OpenReview use a mortarboard and a book drawn in `_includes/icon.svg`. The labels are available on hover, keyboard focus and through `aria-label`.
+
+The following assets remain available for profile links. They inherit `currentColor`, default to 20 × 20 CSS pixels (and may be sized to 16 × 16), and use `aria-hidden="true"` and `focusable="false"` so the link label supplies its accessible name. There are no scripts, external SVG references, fonts, or runtime asset requests.
 
 | Local file | Published source | License |
 | --- | --- | --- |
@@ -11,7 +13,7 @@ These local inline SVGs accompany the existing visible profile-link labels. They
 | `linkedin.svg` | [Font Awesome Free 7.3.1: LinkedIn](https://github.com/FortAwesome/Font-Awesome/blob/14c65a3747d0f3b751f15831fc719236aea8729d/svgs/brands/linkedin.svg) | CC BY 4.0 |
 | `email.svg` | [Font Awesome Free 7.3.1: envelope](https://github.com/FortAwesome/Font-Awesome/blob/14c65a3747d0f3b751f15831fc719236aea8729d/svgs/solid/envelope.svg) | CC BY 4.0 |
 
-The OpenReview link deliberately uses the recognizable **open-book semantic icon**, not an official OpenReview logo or an invented brand mark. The official OpenReview web repository inspected on 2026-10-01 publishes PNG logos; no suitable official SVG was found in its public asset tree. No OpenReview logo artwork was copied.
+The book icon identifies the OpenReview link. The official OpenReview web repository inspected on 2026-10-01 publishes PNG logos; no suitable official SVG was found in its public asset tree. No OpenReview logo artwork was copied.
 
 Path geometry and original view boxes are retained. Local adaptations are the sizing/class attributes, inherited color, decorative accessibility attributes, and removal of redundant Simple Icons titles/roles. Font Awesome's embedded attribution comments are retained.
 

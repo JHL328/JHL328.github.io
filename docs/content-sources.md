@@ -6,10 +6,8 @@ No messages, account settings, or other LinkedIn content was changed.
 ## Publications
 
 - PR²: title and 12-author order follow [arXiv 2606.00395](https://arxiv.org/abs/2606.00395).
-  Its [official workshop listing](https://scale-icml-2026.github.io/accepted_papers.html)
-  confirms a poster at SCALE Workshop at ICML 2026. The workshop manuscript has
-  an earlier title/author order; the displayed list is explicitly the arXiv list.
-  This is not represented as an ICML main-conference acceptance.
+- [Broken Symmetry in BF16 Attention](https://arxiv.org/abs/2609.34272) lists Haolong Jia as the fourth author. Both papers are listed under ICLR 2027.
+- [K2-Horizon](https://arxiv.org/abs/2611.21003) credits Haolong Jia as a core contributor to pre-training data on [page 135](https://arxiv.org/pdf/2611.21003#page=135).
 - K2-V2: [arXiv v3](https://arxiv.org/abs/2512.06201v3), revised September 17,
   2026, confirms the 38 named authors in addition to the K2 Team attribution.
   The model link now uses the canonical [IFM destination](https://huggingface.co/IFM/K2-V2).

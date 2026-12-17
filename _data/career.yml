@@ -1,8 +1,9 @@
-# Education uses the owner's corrected degree facts. Research experience
-# retains the institution, role, and dates from the owner's LinkedIn profile.
+# Summer 2026 comes from the owner. K2-Horizon lists the data contribution on page 135.
+# Earlier education and work entries retain the owner’s corrections.
 sources:
   - "https://www.linkedin.com/in/haolong-jia-274a3823a/"
   - "https://nlp.ucsc.edu/people/"
+  - "https://arxiv.org/pdf/2611.21003#page=135"
 
 education:
   - institution: "Rutgers University–New Brunswick"
@@ -32,6 +33,14 @@ education:
     end: "2022-07"
 
 experience:
+  - institution: "Institute of Foundation Models, MBZUAI"
+    logo: "/images/institutions/mbzuai.svg"
+    logo_width: 153
+    logo_height: 153
+    dates: "Summer 2026"
+    role: "Pre-training data"
+    project: "K2-Horizon"
+    url: "https://arxiv.org/pdf/2611.21003#page=135"
   - institution: "IFM MBZUAI Silicon Valley Lab"
     # MBZUAI's original compact mark is served by the IFM official website.
     logo: "/images/institutions/mbzuai.svg"

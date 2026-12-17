@@ -1,11 +1,9 @@
 main:
-  - title: "About"
+  - title: About
     url: "#about-me"
-  - title: "Research"
-    url: "#research"
-  - title: "News"
+  - title: News
     url: "#news"
-  - title: "Publications"
+  - title: Publications
     url: "#publications"
-  - title: "Internship"
-    url: "#internship"
+  - title: Experience
+    url: "#experience"

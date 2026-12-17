@@ -1,42 +1,27 @@
-<section id="education" class="career-section education-section" aria-labelledby="education-title">
-  <span id="-educations" class="legacy-anchor" aria-hidden="true"></span>
-  <h2 id="education-title">Education</h2>
-  <div class="career-list">
-    {% for entry in site.data.career.education %}
-    <article class="career-item">
-      <p class="career-dates">{{ entry.dates | escape }}</p>
-      <div class="career-copy{% if entry.logo %} has-logo{% endif %}">
-        {% if entry.logo %}<span class="institution-logo" aria-hidden="true"><img src="{{ entry.logo | relative_url }}" alt="" width="{{ entry.logo_width }}" height="{{ entry.logo_height }}" loading="lazy" decoding="async"></span>{% endif %}
-        <div class="career-details">
-          <h3>{{ entry.institution | escape }}</h3>
-          <p class="career-role">{{ entry.role | escape }}</p>
-        </div>
-      </div>
-    </article>
-    {% endfor %}
-  </div>
-</section>
-
-<section id="internship" class="career-section experience-section" aria-labelledby="internship-title">
-  <span id="experience" class="legacy-anchor" aria-hidden="true"></span>
-  <span id="internships" class="legacy-anchor" aria-hidden="true"></span>
-  <span id="-internships" class="legacy-anchor" aria-hidden="true"></span>
-  <h2 id="internship-title">Internship</h2>
-  <div class="career-list">
-    {% for entry in site.data.career.experience %}
+<div id="experience" class="career">
+  <span id="background" class="legacy-anchor"></span>
+  {% assign groups = "experience,education" | split: "," %}
+  {% for group in groups %}
+  <section id="{% if group == 'experience' %}internship{% else %}education{% endif %}" aria-labelledby="{{ group }}-title">
+    {% if group == 'experience' %}
+    <span id="internships" class="legacy-anchor"></span><span id="-internships" class="legacy-anchor"></span>
+    {% else %}
+    <span id="-educations" class="legacy-anchor"></span>
+    {% endif %}
+    <h2 id="{{ group }}-title">{{ group | capitalize }}</h2>
+    {% for entry in site.data.career[group] %}
     {% unless entry.visible == false %}
     <article class="career-item">
-      <p class="career-dates">{{ entry.dates | escape }}</p>
-      <div class="career-copy{% if entry.logo %} has-logo{% endif %}">
-        {% if entry.logo %}<span class="institution-logo" aria-hidden="true"><img src="{{ entry.logo | relative_url }}" alt="" width="{{ entry.logo_width }}" height="{{ entry.logo_height }}" loading="lazy" decoding="async"></span>{% endif %}
-        <div class="career-details">
-          <h3>{{ entry.institution | escape }}</h3>
-          <p class="career-role">{{ entry.role | escape }}{% if entry.type %} <span class="career-type">· {{ entry.type | escape }}</span>{% endif %}</p>
-          {% if entry.location %}<p class="career-meta">{{ entry.location | escape }}</p>{% endif %}
-        </div>
+      {% if entry.logo %}<img src="{{ entry.logo | relative_url }}" alt="" width="{{ entry.logo_width }}" height="{{ entry.logo_height }}" loading="lazy">{% endif %}
+      <div>
+        <p class="dates">{{ entry.dates | escape }}</p>
+        <h3>{{ entry.institution | escape }}</h3>
+        <p>{{ entry.role | escape }}{% if entry.type %} · {{ entry.type }}{% endif %}{% if entry.project %} · <a href="{{ entry.url }}">{{ entry.project }}</a>{% endif %}{% if entry.location %} · {{ entry.location }}{% endif %}</p>
       </div>
     </article>
     {% endunless %}
     {% endfor %}
-  </div>
-</section>
+  </section>
+  {% endfor %}
+</div>
+<p class="invitation">I’m open to research collaborations and internships in machine learning and reinforcement learning. <a href="mailto:{{ site.author.email }}">Get in touch {% include icon.svg name="arrow" %}</a></p>

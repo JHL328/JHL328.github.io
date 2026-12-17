@@ -1,29 +1,47 @@
-<section id="publications" class="research-section" aria-labelledby="research-title">
-  <span id="-publications" class="legacy-anchor" aria-hidden="true"></span>
+<section id="publications" aria-labelledby="publications-title">
+  <span id="-publications" class="legacy-anchor"></span>
   <div class="section-heading">
-    <h2 id="research-title">Selected publications</h2>
-    <a class="quiet-link" href="{{ site.author.googlescholar | escape }}" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>
+    <h2 id="publications-title">Publications</h2>
+    <a class="quiet-link" href="{{ site.author.googlescholar | escape }}">Google Scholar {% include icon.svg name="arrow" %}</a>
   </div>
-  {% for paper in site.data.publications %}
-  <article class="publication{% unless paper.image %} publication-text-only{% endunless %}" aria-labelledby="{{ paper.id }}-title">
-    {% if paper.image %}
-    <a class="publication-visual" href="{{ paper.figure_source | escape }}" target="_blank" rel="noopener noreferrer" data-figure-title="{{ paper.title | escape }}" aria-label="Enlarge Figure 1 from {{ paper.title | escape }}"><img src="{{ paper.image | relative_url }}" alt="{{ paper.image_alt | escape }}" width="{{ paper.image_width }}" height="{{ paper.image_height }}" loading="lazy" decoding="async"><span class="figure-label"><span>Figure 1</span><span>Enlarge <span aria-hidden="true">↗</span></span></span></a>
-    {% endif %}
-    <div class="publication-copy">
-      <p class="publication-meta"><span class="publication-year">{{ paper.year }}</span><span class="publication-venue">{{ paper.venue | escape }}</span>{% if paper.revision_label %} <span class="revision">· {{ paper.revision_label | escape }}</span>{% endif %}</p>
-      <h3 id="{{ paper.id }}-title"><a href="{{ paper.url | escape }}" target="_blank" rel="noopener noreferrer">{{ paper.title | escape }}</a></h3>
-      <p class="authors">{% if paper.author_group %}{{ paper.author_group | escape }} (including <strong>Haolong Jia</strong>){% else %}{% for author in paper.author_preview %}{% if author == 'Haolong Jia' %}<strong>{{ author }}</strong>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}, et al.{% endif %}</p>
-      <details class="author-details">
-        <summary>{{ paper.author_list_label | escape }}</summary>
-        <p class="authors full-authors">{% if paper.author_group %}{{ paper.author_group | escape }}: {% endif %}{% for author in paper.authors %}{% if author == 'Haolong Jia' %}<strong>{{ author }}</strong>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}.</p>
-      </details>
-      <p class="publication-abstract">{{ paper.summary | escape }}</p>
-      <div class="resource-links" aria-label="{{ paper.title | escape }} resources">
-        {% for resource in paper.resources %}
-        <a href="{{ resource.url | escape }}" target="_blank" rel="noopener noreferrer">{{ resource.label | escape }}{% if resource.type %} <span class="resource-type">{{ resource.type | escape }}</span>{% endif %} <span aria-hidden="true">↗</span></a>
-        {% endfor %}
+  <div class="filters" role="group" aria-label="Filter publications" hidden>
+    <button type="button" data-category="All" aria-pressed="true">All <span>{{ site.data.publications | size }}</span></button>
+    {% assign groups = site.data.publications | group_by: 'category' %}
+    {% for group in groups %}
+    <button type="button" data-category="{{ group.name }}" aria-pressed="false">{{ group.name }} <span>{{ group.size }}</span></button>
+    {% endfor %}
+  </div>
+  <div class="paper-list">
+    {% for paper in site.data.publications %}
+    <article class="publication" id="{{ paper.id }}" data-kind="{{ paper.category }}" aria-labelledby="{{ paper.id }}-title">
+      <a class="publication-visual" href="{{ paper.figure_source | escape }}" data-figure-title="{{ paper.title | escape }}" aria-label="Enlarge Figure 1 from {{ paper.title | escape }}">
+        <img src="{{ paper.image | relative_url }}" alt="{{ paper.image_alt | escape }}" width="{{ paper.image_width }}" height="{{ paper.image_height }}" loading="lazy" decoding="async">
+        {% include icon.svg name="expand" %}
+      </a>
+      <div class="publication-copy">
+        <div class="paper-meta">
+          <span class="venue">{{ paper.venue }} {{ paper.year }}</span>
+          {% if paper.revision_label %}{{ paper.revision_label }}{% endif %}
+        </div>
+        <h3 id="{{ paper.id }}-title"><a href="{{ paper.url | escape }}">{{ paper.title | escape }}</a></h3>
+        {% if paper.contribution %}
+        <p class="authors">{{ paper.author_group }} · <strong>Haolong Jia</strong> ({{ paper.contribution | escape }})</p>
+        {% else %}
+        <details class="authors">
+          <summary aria-label="{{ paper.author_list_label }} for {{ paper.title | escape }}">
+            {% if paper.author_group %}{{ paper.author_group }} (including <strong>Haolong Jia</strong>){% else %}{% include authors.html list=paper.author_preview %}, et&nbsp;al.{% endif %}&nbsp;{% include icon.svg name="down" %}
+          </summary>
+          <p>{% include authors.html list=paper.authors %}</p>
+        </details>
+        {% endif %}
+        <p class="summary">{{ paper.summary | escape }}</p>
+        <div class="resources">
+          {% for resource in paper.resources %}
+          <a href="{{ resource.url | escape }}">{% case resource.label %}{% when 'Paper' %}{% include icon.svg name="paper" %}PDF{% when 'Code' or 'Repository' %}{% include profile-icons/github.svg %}{{ resource.label }}{% when 'Launch' %}{% include profile-icons/x.svg %}Launch{% else %}{{ resource.label | escape }}{% endcase %}</a>
+          {% endfor %}
+        </div>
       </div>
-    </div>
-  </article>
-  {% endfor %}
+    </article>
+    {% endfor %}
+  </div>
 </section>
