@@ -1,0 +1,49 @@
+{%- assign author = site.author -%}
+{%- assign alumni = site.data.career.education | where_exp: "school", "school.end" | where_exp: "school", "school.visible != false" -%}
+{%- capture profile_json -%}
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ canonical_url | jsonify }},
+  "name": {{ seo_title | jsonify }},
+  "description": {{ seo_description | jsonify }},
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": {{ site.title | jsonify }},
+    "url": {{ canonical_url | jsonify }}
+  },
+  "mainEntity": {
+    "@type": "Person",
+    "name": {{ author.name | jsonify }},
+    "url": {{ canonical_url | jsonify }},
+    "image": {{ portrait_url | jsonify }},
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Rutgers University",
+      "url": "https://www.rutgers.edu/"
+    },
+    "alumniOf": [
+      {% for school in alumni -%}
+      {"@type": "CollegeOrUniversity", "name": {{ school.institution | jsonify }}}{% unless forloop.last %},{% endunless %}
+      {% endfor -%}
+    ],
+    "knowsAbout": [
+      "Reinforcement learning",
+      "Large language model training efficiency and stability",
+      "Pre-training data",
+      "Multi-agent systems",
+      "Learning theory"
+    ],
+    "sameAs": [
+      {{ author.googlescholar | jsonify }},
+      {{ author.github | prepend: 'https://github.com/' | jsonify }},
+      {{ author.openreview | jsonify }},
+      {{ author.linkedin | prepend: 'https://www.linkedin.com/in/' | append: '/' | jsonify }},
+      {{ author.twitter | prepend: 'https://x.com/' | jsonify }}
+    ]
+  }
+}
+{%- endcapture -%}
+<script type="application/ld+json">
+{{ profile_json | replace: '<', '\u003c' }}
+</script>

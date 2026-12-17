@@ -1,8 +1,7 @@
 ---
 layout: academic
 permalink: /
-title: "Haolong Jia"
-excerpt: "Haolong Jia is a PhD student at Rutgers University studying reinforcement learning and efficient, reliable training of language models."
+title: "Haolong Jia | Computer Science PhD Student at Rutgers University"
 author_profile: false
 redirect_from:
   - /about/
