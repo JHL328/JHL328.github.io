@@ -5,8 +5,13 @@ No messages, account settings, or other LinkedIn content was changed.
 
 ## Publications
 
+The six publication titles and the first resource on each entry link to the
+matching alphaXiv page. The PDF, figure, and contributor links point directly
+to the original arXiv files so page numbers still work.
+
 - PR²: title and 12-author order follow [arXiv 2606.00395](https://arxiv.org/abs/2606.00395).
 - [Broken Symmetry in BF16 Attention](https://arxiv.org/abs/2609.34272) lists Haolong Jia as the fourth author. Both papers are listed under ICLR 2027.
+  Section 5.3 and [Table 4](https://arxiv.org/pdf/2609.34272v1#page=9) compare GProj's final loss with FP32 attention and its training step time with FlashAttention-3.
 - [K2-Horizon](https://arxiv.org/abs/2611.21003) credits Haolong Jia as a core contributor to pre-training data on [page 135](https://arxiv.org/pdf/2611.21003#page=135).
 - K2-V2: [arXiv v3](https://arxiv.org/abs/2512.06201v3), revised September 17,
   2026, confirms the 38 named authors in addition to the K2 Team attribution.

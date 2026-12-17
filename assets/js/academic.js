@@ -2,15 +2,16 @@
   'use strict';
 
   // All the text and links are available even when scripts are disabled.
-  const news = document.querySelector('#past-news');
   const more = document.querySelector('.more');
-  news.hidden = true;
-  more.hidden = false;
-  more.addEventListener('click', () => {
-    news.hidden = !news.hidden;
-    more.setAttribute('aria-expanded', String(!news.hidden));
-    more.querySelector('span').textContent = news.hidden ? 'All news' : 'Show less';
-  });
+  const archive = document.querySelectorAll('.news [data-archive]');
+  function showArchive(expanded) {
+    archive.forEach(item => { item.hidden = !expanded; });
+    more.setAttribute('aria-expanded', String(expanded));
+    more.querySelector('span').textContent = expanded ? 'Show less' : 'All news';
+  }
+  showArchive(false);
+  more.hidden = !archive.length;
+  more.addEventListener('click', () => showArchive(more.getAttribute('aria-expanded') !== 'true'));
 
   const filters = document.querySelector('.filters');
   const papers = [...document.querySelectorAll('.publication')];
@@ -27,16 +28,16 @@
     const button = event.target.closest('button');
     if (button) filter(button.dataset.category);
   });
-  // News links should reach their paper even when the current filter hides it.
+  // Reveal filtered papers before the browser follows a link from News or Experience.
   function revealPaper(hash) {
     const paper = document.getElementById(hash.slice(1));
     if (!papers.includes(paper) || !paper.hidden) return false;
     filter('All');
     return true;
   }
-  document.querySelector('.news').addEventListener('click', event => {
+  document.querySelector('main').addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
-    if (link) revealPaper(link.hash);
+    if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) revealPaper(link.hash);
   });
   window.addEventListener('hashchange', () => {
     if (revealPaper(location.hash)) document.getElementById(location.hash.slice(1)).scrollIntoView();

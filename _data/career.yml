@@ -38,9 +38,9 @@ experience:
     logo_width: 153
     logo_height: 153
     dates: "Summer 2026"
-    role: "Pre-training data"
+    role: "Core contributor, pre-training data"
     project: "K2-Horizon"
-    url: "https://arxiv.org/pdf/2611.21003#page=135"
+    url: "#horizon"
   - institution: "IFM MBZUAI Silicon Valley Lab"
     # MBZUAI's original compact mark is served by the IFM official website.
     logo: "/images/institutions/mbzuai.svg"

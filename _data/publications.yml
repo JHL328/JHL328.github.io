@@ -6,7 +6,7 @@
   first_submitted: "2026-05-29"
   revised: "2026-06-02"
   venue: ICLR
-  author_list_label: "arXiv author list"
+  author_list_label: "Full author list"
   authors:
     - Daize Dong
     - Junlin Chen
@@ -25,15 +25,14 @@
     - Junlin Chen
     - Haolong Jia
   summary: "PR² predicts which experts a model will select as its weights change, reducing routing mismatches between rollouts and training."
-  url: "https://arxiv.org/abs/2606.00395"
+  archive: alphaXiv
+  url: "https://www.alphaxiv.org/abs/2606.00395"
   image: "/images/publications/pr2-figure1.png"
   image_alt: "Figure 1 from PR²: routing replay compared with predictive routing replay using an evolution predictor to reduce expert-selection mismatch."
   image_width: 2010
   image_height: 1005
   figure_source: "https://arxiv.org/pdf/2606.00395v2#page=2"
   resources:
-    - label: arXiv
-      url: "https://arxiv.org/abs/2606.00395"
     - label: Paper
       type: PDF
       url: "https://arxiv.org/pdf/2606.00395"
@@ -48,7 +47,7 @@
   venue: ICLR
   category: Conferences
   first_submitted: "2026-09-28"
-  author_list_label: "arXiv author list"
+  author_list_label: "Full author list"
   authors:
     - Junlin Chen
     - Daize Dong
@@ -63,16 +62,15 @@
     - Eric P. Xing
     - Hongyi Wang
   author_preview: [Junlin Chen, Daize Dong, Huanwei Di, Haolong Jia]
-  summary: "We traced late-training gradient spikes to rounding errors in FlashAttention. Our fix, GProj, matched the final loss of FP32 attention with 4.7% more time per step."
-  url: "https://arxiv.org/abs/2609.34272"
+  summary: "We traced late-training gradient spikes to BF16 rounding errors. GProj matched the final loss of FP32 attention and took 4.7% longer per training step than FlashAttention-3."
+  archive: alphaXiv
+  url: "https://www.alphaxiv.org/abs/2609.34272"
   image: "/images/publications/bf16-figure1.png"
   image_alt: "BF16 rounding introduces a gradient error that grows with key offset. GProj keeps the gradient norm stable."
   image_width: 1500
   image_height: 486
   figure_source: "https://arxiv.org/pdf/2609.34272v1#page=2"
   resources:
-    - label: arXiv
-      url: "https://arxiv.org/abs/2609.34272"
     - label: Paper
       type: PDF
       url: "https://arxiv.org/pdf/2609.34272"
@@ -90,15 +88,14 @@
   author_group: "K2 Team"
   contribution: "Core contributor, pre-training data"
   summary: "The report documents how we trained six open language models, including how we built a shared 22-trillion-token corpus for four of them."
-  url: "https://arxiv.org/abs/2611.21003"
+  archive: alphaXiv
+  url: "https://www.alphaxiv.org/abs/2611.21003"
   image: "/images/publications/horizon-figure1.png"
   image_alt: "Training time and stages for the six K2-Horizon models, from 0.9B to 375B parameters."
   image_width: 1898
   image_height: 949
   figure_source: "https://arxiv.org/pdf/2611.21003v1#page=7"
   resources:
-    - label: arXiv
-      url: "https://arxiv.org/abs/2611.21003"
     - label: Paper
       type: PDF
       url: "https://arxiv.org/pdf/2611.21003"
@@ -159,15 +156,14 @@
     - Mikhail Yurochkin
     - Eric P. Xing
   summary: "We trained a 70B language model from scratch and released its data, code, and checkpoints for every stage of training."
-  url: "https://arxiv.org/abs/2512.06201"
+  archive: alphaXiv
+  url: "https://www.alphaxiv.org/abs/2512.06201"
   image: "/images/publications/k2v2-figure1.png"
   image_alt: "Figure 1 from K2-V2: six benchmark comparisons for K2 Instruct and K2 Base against other language models."
   image_width: 2130
   image_height: 1245
   figure_source: "https://arxiv.org/pdf/2512.06201v3#page=1"
   resources:
-    - label: arXiv
-      url: "https://arxiv.org/abs/2512.06201"
     - label: Paper
       type: PDF
       url: "https://arxiv.org/pdf/2512.06201"
@@ -206,15 +202,14 @@
     - "…"
     - Haolong Jia
   summary: "We compare how six measures of efficiency trade off against model performance during pre-training, fine-tuning, and inference."
-  url: "https://arxiv.org/abs/2505.13840"
+  archive: alphaXiv
+  url: "https://www.alphaxiv.org/abs/2505.13840"
   image: "/images/publications/efficientllm-figure1.png"
   image_alt: "Figure 1 from EfficientLLM: an overview of efficiency techniques, datasets, model families, and six efficiency assessment metrics."
   image_width: 1896
   image_height: 1136
   figure_source: "https://arxiv.org/pdf/2505.13840v1#page=6"
   resources:
-    - label: arXiv
-      url: "https://arxiv.org/abs/2505.13840"
     - label: Paper
       type: PDF
       url: "https://arxiv.org/pdf/2505.13840"
@@ -252,15 +247,14 @@
     - "…"
     - Haolong Jia
   summary: "Mora coordinates specialized agents that write prompts, edit images, and connect video clips to generate longer sequences."
-  url: "https://arxiv.org/abs/2403.13248"
+  archive: alphaXiv
+  url: "https://www.alphaxiv.org/abs/2403.13248"
   image: "/images/publications/mora-figure1.png"
   image_alt: "Figure 1 from Mora: a six-step multi-agent workflow for prompt enhancement, image generation and editing, video generation, extraction, and connection."
   image_width: 1604
   image_height: 736
   figure_source: "https://arxiv.org/pdf/2403.13248v3#page=3"
   resources:
-    - label: arXiv
-      url: "https://arxiv.org/abs/2403.13248"
     - label: Paper
       type: PDF
       url: "https://arxiv.org/pdf/2403.13248"

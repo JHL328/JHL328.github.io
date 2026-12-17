@@ -26,10 +26,11 @@ redirect_from:
     </div>
   </figure>
   <div class="bio">
-    <p>I’m a PhD student in Computer Science at <a href="https://www.rutgers.edu/"><img class="rutgers" src="{{ '/images/institutions/rutgers.png' | relative_url }}" width="18" height="18" alt="">Rutgers University</a>, where I work with <a href="https://hwang595.github.io/">Prof. Hongyi Wang</a> in the <a href="https://hwang595.github.io/group/">RAISL</a> group.</p>
-    <p id="research">I study how to train large language models more efficiently and reliably. My recent work focuses on <strong>reinforcement learning</strong> for mixture-of-experts models, training stability, and pre&#8209;training data. I’m also interested in multi&#8209;agent systems and learning theory.</p>
+    <p>I’m a PhD student in Computer Science at <a href="https://www.rutgers.edu/"><img class="school-logo" src="{{ '/images/institutions/rutgers.png' | relative_url }}" width="18" height="18" alt="">Rutgers University</a>, where I work with <a href="https://hwang595.github.io/">Prof. Hongyi Wang</a> in the <a href="https://hwang595.github.io/group/">RAISL</a> group. I earned my B.S. in Information Security from <a href="https://www.fudan.edu.cn/en/"><img class="school-logo seal" src="{{ '/images/institutions/fudan.png' | relative_url }}" width="18" height="18" alt="">Fudan University</a>.</p>
+    <p id="research">I study the efficiency and stability of large language model training, with a focus on <strong>reinforcement learning</strong> and the role of data in pre&#8209;training. My broader interests include multi&#8209;agent systems and learning theory.</p>
   </div>
   <div class="contact-row" id="contact">
+    <p class="opening">Open to research collaborations and internships.</p>
     <div class="email">
       <a href="mailto:{{ site.author.email }}">{% include icon.svg name="mail" %}{{ site.author.email }}</a>
       <button type="button" class="copy" data-copy="{{ site.author.email }}" aria-label="Copy email address" data-label="Copy email" hidden>{% include icon.svg name="copy" %}</button>

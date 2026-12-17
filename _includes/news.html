@@ -1,16 +1,17 @@
+{% assign horizon = site.data.publications | where: "id", "horizon" | first %}
 <section id="news" class="news" aria-labelledby="news-title">
   <span id="-news" class="legacy-anchor"></span>
   <div class="section-heading">
     <h2 id="news-title">News</h2>
-    <button type="button" class="more" aria-expanded="false" aria-controls="past-news" hidden><span>All news</span>{% include icon.svg name="down" %}</button>
+    <button type="button" class="more" aria-expanded="false" aria-controls="model-release past-news" hidden><span>All news</span>{% include icon.svg name="down" %}</button>
   </div>
   <ul class="timeline">
-    <li><time datetime="2026-12">Dec 2026</time><p><strong>ICLR 2027</strong> accepted our papers on <a href="#pr2">PR²</a> and <a href="#bf16">BF16 attention</a>!</p></li>
-    <li><time datetime="2026-11">Nov 2026</time><p>We published the <a href="https://arxiv.org/abs/2611.21003">K2-Horizon technical report</a>. <a class="post" href="https://x.com/IFM_AI/status/2122721434262786095">{% include profile-icons/x.svg %} Announcement {% include icon.svg name="arrow" %}</a></p></li>
-    <li><time datetime="2026-09">Sep 2026</time><p>IFM released <a href="https://ifm.ai/k2/">K2-Horizon</a>, six open language models ranging from 0.9B to 375B parameters.</p></li>
-    <li><span>Summer 2026</span><p>I returned to the <a href="https://ifm.ai/">Institute of Foundation Models</a> at MBZUAI to work on pre-training data.</p></li>
+    <li><time datetime="2026-12">Dec 2026</time><p>Our papers on <a href="#pr2">MoE routing (PR²)</a> and <a href="#bf16">BF16 attention</a> were accepted at <strong>ICLR 2027</strong>.</p></li>
+    <li><time datetime="2026-11">Nov 2026</time><p>We published the <a href="{{ horizon.url | escape }}">K2-Horizon technical report</a>. <a class="post" href="https://x.com/IFM_AI/status/2122721434262786095">{% include profile-icons/x.svg %} Announcement {% include icon.svg name="arrow" %}</a></p></li>
+    <li id="model-release" data-archive><time datetime="2026-09">Sep 2026</time><p>IFM released <a href="https://ifm.ai/k2/">K2-Horizon</a>, six open language models ranging from 0.9B to 375B parameters.</p></li>
+    <li><span>Summer 2026</span><p>I returned to <a href="https://ifm.ai/">IFM at MBZUAI</a> to work on pre-training data for <a href="#horizon">K2-Horizon</a>.</p></li>
   </ul>
-  <ul class="timeline" id="past-news">
+  <ul class="timeline" id="past-news" data-archive>
     <li><time datetime="2025-12">Dec 2025</time><p>We published the <a href="#k2">K2-V2 technical report</a> on training an open 70B language model.</p></li>
     <li><time datetime="2025">2025</time><p>I started my PhD in Computer Science at Rutgers University.</p></li>
   </ul>

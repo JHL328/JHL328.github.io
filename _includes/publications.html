@@ -36,6 +36,7 @@
         {% endif %}
         <p class="summary">{{ paper.summary | escape }}</p>
         <div class="resources">
+          {% if paper.archive %}<a href="{{ paper.url | escape }}">{{ paper.archive | escape }}</a>{% endif %}
           {% for resource in paper.resources %}
           <a href="{{ resource.url | escape }}">{% case resource.label %}{% when 'Paper' %}{% include icon.svg name="paper" %}PDF{% when 'Code' or 'Repository' %}{% include profile-icons/github.svg %}{{ resource.label }}{% when 'Launch' %}{% include profile-icons/x.svg %}Launch{% else %}{{ resource.label | escape }}{% endcase %}</a>
           {% endfor %}

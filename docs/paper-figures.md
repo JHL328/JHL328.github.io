@@ -3,8 +3,10 @@
 These thumbnail assets are direct raster crops of the complete Figure 1 in each
 linked manuscript. They retain the original figure colors, labels, and aspect
 ratio. Figure captions and surrounding body text are excluded. No diagram was
-redrawn or generated. Each on-page thumbnail opens an enlarged copy and links
-to the source PDF at the listed one-based PDF page.
+redrawn or generated. CSS shows the training gradient norm panel for BF16
+attention and the Technique panel for EfficientLLM in the publication list.
+Each preview opens the complete figure with zoom controls and links to the
+source PDF at the listed one-based PDF page.
 
 | Paper | Source | PDF page | Asset | Pixel dimensions |
 | --- | --- | --- | --- | --- |

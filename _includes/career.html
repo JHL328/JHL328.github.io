@@ -16,7 +16,7 @@
       <div>
         <p class="dates">{{ entry.dates | escape }}</p>
         <h3>{{ entry.institution | escape }}</h3>
-        <p>{{ entry.role | escape }}{% if entry.type %} · {{ entry.type }}{% endif %}{% if entry.project %} · <a href="{{ entry.url }}">{{ entry.project }}</a>{% endif %}{% if entry.location %} · {{ entry.location }}{% endif %}</p>
+        <p>{{ entry.role | escape }}{% if entry.type %} · {{ entry.type }}{% endif %}{% if entry.project %} <span class="project"><a href="{{ entry.url | escape }}">{{ entry.project }}</a></span>{% endif %}{% if entry.location %} · {{ entry.location }}{% endif %}</p>
       </div>
     </article>
     {% endunless %}
@@ -24,4 +24,3 @@
   </section>
   {% endfor %}
 </div>
-<p class="invitation">I’m open to research collaborations and internships in machine learning and reinforcement learning. <a href="mailto:{{ site.author.email }}">Get in touch {% include icon.svg name="arrow" %}</a></p>

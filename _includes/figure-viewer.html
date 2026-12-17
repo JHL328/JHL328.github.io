@@ -3,9 +3,16 @@
     <h2 id="figure-dialog-title">Figure 1</h2>
     <button type="button" data-figure-close aria-label="Close figure">Close <span aria-hidden="true">×</span></button>
   </div>
-  <div class="figure-stage"><img data-figure-image src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt=""></div>
+  <div class="figure-stage" role="region" aria-label="Figure" tabindex="0">
+    <p data-figure-status role="status" hidden></p>
+    <img data-figure-image draggable="false" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="">
+  </div>
   <div class="figure-dialog-footer">
-    <button type="button" data-figure-zoom aria-pressed="false">Actual size</button>
+    <div class="figure-zoom" role="group" aria-label="Figure zoom">
+      <button type="button" data-figure-zoom="fit" aria-pressed="true">Fit</button>
+      <button type="button" data-figure-zoom="2x" aria-pressed="false" aria-label="2× fitted size">2×</button>
+      <button type="button" data-figure-zoom="actual" aria-pressed="false">Actual size</button>
+    </div>
     <a data-figure-source target="_blank" rel="noopener noreferrer">Source PDF <span aria-hidden="true">↗</span></a>
   </div>
 </dialog>
